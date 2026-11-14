@@ -1,5 +1,5 @@
 
-import { Link, BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Link, HashRouter, Routes, Route } from 'react-router-dom';
 import { Flag, Wrench, CalendarDays, ArrowRight } from 'lucide-react';
 import './App.css';
 
@@ -63,7 +63,7 @@ function BuildHQ() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <header className="site-header">
         <Link to="/" className="brand">
           <span className="brand-mark">52</span>
@@ -85,7 +85,7 @@ function App() {
       <footer className="site-footer">
         © {new Date().getFullYear()} Steel Syndicate Motorsports · Car #52
       </footer>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
