@@ -1,0 +1,251 @@
+
+.compliance-dashboard {
+  margin-top: 32px;
+  padding: 28px;
+  background: #1e2328;
+  border: 1px solid #3b4147;
+  border-radius: 12px;
+  color: #f1f1f1;
+}
+
+.compliance-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.compliance-heading h2 {
+  margin: 0;
+  letter-spacing: 1.5px;
+}
+
+.compliance-heading p {
+  color: #aeb6bd;
+}
+
+.compliance-rule-year {
+  color: #ffb56d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.compliance-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.compliance-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #30363c;
+  border-radius: 8px;
+}
+
+.compliance-stats strong {
+  font-size: 28px;
+  color: #ef751e;
+}
+
+.compliance-stats span {
+  font-size: 12px;
+  color: #c0c6cc;
+}
+
+.compliance-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.compliance-filters label,
+.compliance-item label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.compliance-filters select,
+.compliance-item select {
+  padding: 10px;
+  background: #30363c;
+  border: 1px solid #555e66;
+  border-radius: 5px;
+  color: white;
+}
+
+.compliance-list {
+  display: grid;
+  gap: 12px;
+}
+
+.compliance-item {
+  background: #282e34;
+  border: 1px solid #404850;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.compliance-item-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.compliance-item h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.compliance-type {
+  text-transform: uppercase;
+  color: #ffb56d;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.compliance-category,
+.compliance-rule,
+.compliance-verification,
+.compliance-evidence {
+  color: #b9c0c7;
+  font-size: 12px;
+}
+
+.compliance-item label {
+  margin-top: 16px;
+  max-width: 260px;
+}
+
+.compliance-error {
+  color: #ff9b9b;
+}
+
+@media (max-width: 700px) {
+  .compliance-dashboard {
+    padding: 16px;
+  }
+
+  .compliance-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .compliance-item-header {
+    flex-direction: column;
+  }
+}
+
+.compliance-linked-task {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 12px;
+  background: #30363c;
+  border-left: 3px solid #ef751e;
+  border-radius: 4px;
+}
+
+.compliance-linked-task strong {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.compliance-linked-task span {
+  color: #b9c0c7;
+  font-size: 12px;
+}
+
+/* Collapsible compliance cards */
+
+
+.compliance-dashboard .compliance-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 4px 0;
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  text-transform: none;
+}
+
+.compliance-dashboard .compliance-toggle:hover,
+.compliance-dashboard .compliance-toggle:focus {
+  background: transparent;
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.compliance-dashboard .compliance-toggle-text strong {
+  color: #ffffff;
+}
+
+.compliance-dashboard .compliance-toggle-text small {
+  color: #aeb6bd;
+}
+
+
+.compliance-details {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #404850;
+}
+
+.compliance-notes-label {
+  margin-top: 20px;
+  max-width: 100% !important;
+}
+
+.compliance-notes-label textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #30363c;
+  border: 1px solid #555e66;
+  border-radius: 5px;
+  color: #ffffff;
+  font: inherit;
+  resize: vertical;
+}
+
+.compliance-save-notes {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #ef751e;
+  color: #171717;
+  border: none;
+  border-radius: 5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.compliance-save-notes:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  .compliance-toggle {
+    align-items: flex-start;
+  }
+
+  .compliance-toggle-right {
+    gap: 10px;
+  }
+}

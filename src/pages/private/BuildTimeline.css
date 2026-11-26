@@ -1,0 +1,234 @@
+
+.timeline-panel {
+  margin-top: 32px;
+  padding: 28px;
+  background: #1e2328;
+  border: 1px solid #3b4147;
+  border-radius: 12px;
+  color: #f1f1f1;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.timeline-header h2 {
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.timeline-header p {
+  color: #aeb6bd;
+}
+
+.timeline-deadline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: #aeb6bd;
+  letter-spacing: 1px;
+}
+
+.timeline-deadline strong {
+  color: #ef751e;
+  font-size: 18px;
+}
+
+.timeline-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.timeline-filters button {
+  background: #30363c;
+  color: #fff;
+  border: 1px solid #4b535b;
+  padding: 9px 14px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.timeline-filters button.active {
+  background: #ef751e;
+  border-color: #ef751e;
+  color: #161616;
+  font-weight: 700;
+}
+
+.timeline-list {
+  margin-left: 10px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 115px 28px 1fr;
+  gap: 12px;
+  min-height: 100px;
+}
+
+.timeline-date {
+  padding-top: 8px;
+  font-size: 12px;
+  color: #aeb6bd;
+  text-align: right;
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-marker span {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ef751e;
+  border-radius: 50%;
+  background: #1e2328;
+  z-index: 1;
+}
+
+.timeline-marker::after {
+  content: '';
+  flex: 1;
+  width: 2px;
+  background: #485058;
+}
+
+.timeline-item:last-child .timeline-marker::after {
+  display: none;
+}
+
+.timeline-content {
+  padding: 0 0 24px;
+}
+
+.timeline-content h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.timeline-content p {
+  color: #aeb6bd;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+.timeline-tag {
+  margin-left: 10px;
+  padding: 4px 7px;
+  background: #60401e;
+  color: #ffbd7c;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.timeline-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.timeline-blocked {
+  color: #ff9b65;
+}
+
+.timeline-complete {
+  color: #7bd39b;
+}
+
+.timeline-item.completed .timeline-marker span {
+  background: #7bd39b;
+  border-color: #7bd39b;
+}
+
+@media (max-width: 600px) {
+  .timeline-panel {
+    padding: 16px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 75px 20px 1fr;
+    gap: 8px;
+  }
+
+  .timeline-date {
+    font-size: 11px;
+  }
+
+  .timeline-content h3 {
+    font-size: 14px;
+  }
+}
+
+.schedule-health {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.schedule-health-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+  padding: 14px 18px;
+  background: #252b30;
+  border: 1px solid #424b52;
+  border-radius: 8px;
+}
+
+.schedule-health-stat strong {
+  color: #ef751e;
+  font-size: 26px;
+}
+
+.schedule-health-stat span {
+  color: #b9c0c7;
+  font-size: 12px;
+}
+
+.schedule-issues {
+  margin: 14px 0 22px;
+  padding: 14px;
+  background: #252b30;
+  border: 1px solid #424b52;
+  border-radius: 8px;
+}
+
+.schedule-issues summary {
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.schedule-issues-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.schedule-issue {
+  padding: 10px 12px;
+  background: #333a40;
+  border-left: 3px solid #ef751e;
+  border-radius: 4px;
+  color: #e5e8eb;
+  font-size: 13px;
+}
+
+.schedule-issue.overdue {
+  border-left-color: #e45b5b;
+}
+

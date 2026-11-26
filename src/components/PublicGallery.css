@@ -1,0 +1,23 @@
+.ssm-gallery-filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+.ssm-gallery-filters button,.ssm-lightbox button { background:#22282e; border:1px solid #515b65; color:#fff; padding:10px 15px; cursor:pointer; font-weight:700; border-radius:3px; }
+.ssm-gallery-filters button[aria-pressed=true] { background:#f58220; border-color:#f58220; color:#111; }
+.ssm-gallery-item { margin:0; min-width:0; }
+.ssm-gallery-open { display:block; width:100%; padding:0; border:0; background:transparent; cursor:zoom-in; }
+.ssm-gallery-item .ssm-gallery-open img { display:block; width:100%; height:auto; min-height:0; aspect-ratio:4/3; object-fit:cover; }
+.ssm-gallery-item figcaption { display:flex; flex-direction:column; gap:4px; padding:12px 0; color:#ddd; }
+.ssm-lightbox { position:fixed; inset:0; margin:auto; width:min(95vw,1200px); max-width:95vw; max-height:95vh; overflow:auto; background:#15191d; color:white; border:1px solid #4b535a; padding:16px; }
+.ssm-lightbox::backdrop { background:rgba(0,0,0,.88); }
+.ssm-lightbox-content { display:flex; flex-direction:column; gap:12px; }
+.ssm-lightbox-content > img { display:block; width:100%; max-height:65vh; object-fit:contain; }
+.ssm-lightbox-toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.ssm-lightbox-caption { text-align:center; overflow-wrap:anywhere; }
+.ssm-lightbox-caption p { margin:5px 0; white-space:pre-wrap; }
+.ssm-lightbox button:disabled { opacity:.4; cursor:default; }
+
+/* Keep the modal independent of gallery and application layout rules. */
+dialog.ssm-lightbox:not([open]) { display:none !important; }
+dialog.ssm-lightbox[open] { display:block !important; position:fixed !important; inset:0 !important; margin:auto !important; box-sizing:border-box; width:min(96vw,1500px) !important; max-width:96vw !important; max-height:96vh !important; height:auto !important; overflow:auto; z-index:99999; }
+dialog.ssm-lightbox[open] .ssm-lightbox-content > img { display:block !important; width:100% !important; height:72vh !important; max-height:72vh !important; max-width:100% !important; object-fit:contain !important; margin:0 auto; }
+.ssm-gallery-open { position:relative; pointer-events:auto; }
+.ssm-gallery-open img { pointer-events:none; }
+@media (max-width:600px) { dialog.ssm-lightbox[open] .ssm-lightbox-content > img { height:58vh !important; max-height:58vh !important; } }

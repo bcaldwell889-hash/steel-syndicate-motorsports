@@ -1,0 +1,26 @@
+.ssm-photo-manager .hq-panel { margin-bottom: 24px; }
+.ssm-photo-upload { display: flex; flex-wrap: wrap; align-items: end; gap: 18px; margin: 22px 0 12px; }
+.ssm-photo-upload label, .ssm-photo-card label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #cbd1d5; }
+.ssm-photo-upload input, .ssm-photo-upload select, .ssm-photo-card input, .ssm-photo-card select, .ssm-photo-card textarea { background: #1b2229; color: #fff; border: 1px solid #47505a; border-radius: 4px; padding: 10px; max-width: 100%; }
+.ssm-photo-upload button, .ssm-photo-actions button { background: #f58220; color: #111; border: 0; padding: 11px 17px; border-radius: 3px; cursor: pointer; font-weight: 800; }
+.ssm-photo-upload button:disabled { opacity: .5; cursor: wait; }
+.ssm-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 18px; }
+.ssm-photo-card { background: #171e25; border: 1px solid #37414b; padding: 12px; display: flex; flex-direction: column; gap: 11px; }
+.ssm-photo-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.ssm-photo-actions { display: flex; gap: 8px; }
+.ssm-photo-actions .hq-danger { background: #4c2020; color: #fff; }
+.ssm-photo-success { color: #a9d8b0; }
+.ssm-gallery-item { margin: 0; min-width: 0; }
+.ssm-gallery-item img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.ssm-gallery-item figcaption { padding: 12px 0; display: flex; flex-direction: column; gap: 4px; color: #ddd; font-size: 13px; }
+.gallery-notice { margin: 20px auto; max-width: 1100px; color: #aaa; }
+
+.ssm-photo-order { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.ssm-photo-order span { width:100%; color:#cbd1d5; font-size:12px; }
+.ssm-photo-order button { background:#303942; color:white; border:1px solid #56616b; padding:8px; cursor:pointer; }
+.ssm-photo-card button:disabled { opacity:.45; cursor:not-allowed; }
+.ssm-photo-actions { flex-wrap:wrap; }
+
+.ssm-photo-order label { flex: 1; min-width: 90px; }
+.ssm-photo-order input { width: 100%; box-sizing: border-box; }
+.ssm-photo-order button { align-self: flex-end; background: #f58220; color: #111; font-weight: 800; }
