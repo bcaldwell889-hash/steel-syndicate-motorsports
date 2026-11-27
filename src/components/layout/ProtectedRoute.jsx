@@ -1,32 +1,4 @@
-
-import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
-
-export default function ProtectedRoute({ children }) {
-  const [session, setSession] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setLoading(false);
-    });
-
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, session) => setSession(session)
-    );
-
-    return () => listener.subscription.unsubscribe();
-  }, []);
-
-  if (loading) {
-    return <section className="page">Checking access...</section>;
-  }
-
-  if (!session) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return children;
-}
+import {useEffect,useState} from 'react';
+import {Navigate} from 'react-router-dom';
+import {supabase} from '../../lib/supabase';
+export default function ProtectedRoute({children}){const [state,setState]=useState('loading');useEffect(()=>{let alive=true;async function check(){const {data}=await supabase.auth.getSession();const r=data.session?await supabase.rpc('ssm_role'):null;if(alive)setState(!data.session?'login':r?.data?'allowed':'denied')}check();const {data}=supabase.auth.onAuthStateChange(()=>{setTimeout(check,0)});const timer=setInterval(check,30000);return()=>{alive=false;clearInterval(timer);data.subscription.unsubscribe()}},[]);if(state==='loading')return <p>Checking access...</p>;if(state==='login')return <Navigate to="/login" replace/>;if(state==='denied')return <section className="page"><p>Build HQ access is not authorized.</p><button onClick={()=>supabase.auth.signOut()}>Sign out</button></section>;return children}

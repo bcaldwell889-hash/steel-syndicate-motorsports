@@ -1,3 +1,4 @@
+import RallyOperations from './RallyOperations';
 
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -57,6 +58,7 @@ export default function BuildDashboard() {
   const [selectedDependencies, setSelectedDependencies] = useState([]);
   const [form, setForm] = useState(emptyTask);
   const [editingId, setEditingId] = useState(null);
+  const [role,setRole]=useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -105,6 +107,7 @@ async function loadDependencies() {
       }
 
       setUser(data.user);
+      const membership=await supabase.rpc('ssm_role'); setRole(membership.data);
       await loadTasks();
       await loadDependencies();
       if (active) setLoading(false);
@@ -193,6 +196,7 @@ const payload = {
   }
 
   async function changeStatus(task, status) {
+    if(role==='helper'){const r=await supabase.rpc('update_assigned_task',{p_task:task.id,p_status:status}); if(r.error)setError(r.error.message);else await loadTasks();return;}
     setError('');
 
     const { data, error } = await supabase
@@ -270,7 +274,7 @@ const payload = {
         <div className="hq-heading">
           <div>
             <div className="eyebrow">STEEL SYNDICATE MOTORSPORTS</div>
-            <h1>{({overview:'BUILD OVERVIEW',tasks:'BUILD TASKS',timeline:'BUILD TIMELINE',compliance:'ARA COMPLIANCE',parts:'PARTS & BUDGET',photos:'PHOTO MANAGER',journal:'BUILD JOURNAL',homepage:'HOMEPAGE SETTINGS',team:'TEAM'})[section] || 'BUILD HQ'}</h1>
+            <h1>{({overview:'BUILD OVERVIEW',tasks:'BUILD TASKS',timeline:'BUILD TIMELINE',compliance:'ARA COMPLIANCE',parts:'PARTS & BUDGET',photos:'PHOTO MANAGER',journal:'BUILD JOURNAL',homepage:'HOMEPAGE SETTINGS',team:'TEAM',logbook:'VEHICLE LOGBOOK',events:'COMPETITION',inventory:'SERVICE INVENTORY'})[section] || 'BUILD HQ'}</h1>
             <p>2016 Ford Fiesta ST · Car #52 · ARA Limited 2WD</p>
           </div>
         </div>
@@ -500,7 +504,8 @@ const payload = {
         {section === 'journal' && <BuildJournal />}
         {section === 'homepage' && <HomepageSettings />}
         {section === 'team' && <CrewManager tasks={tasks} user={user} />}
-        {!['overview','tasks','timeline','parts','photos','compliance','journal','homepage','team'].includes(section) && <section className="hq-panel"><h2>Page not found</h2><button onClick={() => navigate('/hq')}>Return to Overview</button></section>}
+        {['logbook','events','inventory'].includes(section) && <RallyOperations key={section} section={section} role={role}/>}
+        {!['overview','tasks','timeline','parts','photos','compliance','journal','homepage','team','logbook','events','inventory'].includes(section) && <section className="hq-panel"><h2>Page not found</h2><button onClick={() => navigate('/hq')}>Return to Overview</button></section>}
       </main>
     </div>
   );

@@ -3,6 +3,9 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { LayoutDashboard, ListChecks, CalendarDays, ShieldCheck, Wallet, Camera, ImagePlus, Users, LogOut, Settings, Menu, X } from 'lucide-react';
 
 const links = [
+  {to:'/hq/logbook',text:'Vehicle Logbook',Icon:ListChecks},
+  {to:'/hq/events',text:'Competition',Icon:CalendarDays},
+  {to:'/hq/inventory',text:'Service Inventory',Icon:Wallet},
   { to: '/hq', end: true, text: 'Overview', Icon: LayoutDashboard },
   { to: '/hq/tasks', text: 'Build Tasks', Icon: ListChecks },
   { to: '/hq/timeline', text: 'Timeline', Icon: CalendarDays },
