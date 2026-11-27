@@ -13,5 +13,6 @@ if (!supabaseUrl || !supabasePublishableKey) {
 
 export const supabase = createClient(
   supabaseUrl,
-  supabasePublishableKey
+  supabasePublishableKey,
+  { auth: { detectSessionInUrl: false } }
 );

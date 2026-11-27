@@ -1,9 +1,35 @@
 import {useState} from 'react';
 import {supabase} from '../../lib/supabase';
-export default function AuthSetup({onDone}){
- const [link]=useState(()=>{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));return {token:q.get('token_hash'),type:q.get('type'),error:q.get('error')||h.get('error')}});
- const [stage,setStage]=useState(link.error?'error':link.token?'verify':'legacy'),[message,setMessage]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[busy,setBusy]=useState(false);
- async function verify(){setBusy(true);try{if(!['invite','recovery'].includes(link.type))throw Error('Invalid link type');const {error}=await supabase.auth.verifyOtp({token_hash:link.token,type:link.type});if(error)throw error;history.replaceState(null,'',location.pathname);setStage('password')}catch(e){setMessage(e.message);setStage('error')}finally{setBusy(false)}}
- async function save(e){e.preventDefault();if(password!==confirm){setMessage('Passwords do not match.');return}setBusy(true);try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;await supabase.auth.signOut({scope:'local'});onDone()}catch(e){setMessage(e.message)}finally{setBusy(false)}}
- return <section className="page login-page"><div className="login-panel"><div className="eyebrow">STEEL SYNDICATE MOTORSPORTS</div><h1>{stage==='verify'?'CONFIRM ACCESS':stage==='password'?'SET PASSWORD':'REQUEST A NEW LINK'}</h1>{stage==='verify'?<><p>Continue to verify your email and create your password.</p><button className="primary-button" disabled={busy} onClick={verify}>CONTINUE</button></>:stage==='password'?<form onSubmit={save}><label>New password (12 characters minimum)</label><input type="password" autoComplete="new-password" minLength={12} required value={password} onChange={e=>setPassword(e.target.value)}/><label>Confirm password</label><input type="password" autoComplete="new-password" minLength={12} required value={confirm} onChange={e=>setConfirm(e.target.value)}/><button className="primary-button" disabled={busy}>SET PASSWORD</button></form>:<><p>This link is invalid, expired, or uses the previous invitation format. Request a new link from your administrator or use Forgot Password.</p><button className="primary-button" onClick={async()=>{await supabase.auth.signOut({scope:'local'});onDone()}}>RETURN TO LOGIN</button></>}{message&&<p role="alert">{message}</p>}</div></section>
+import './AuthSetup.css';
+export default function AuthSetup({link,onDone}) {
+ const valid = ['invite','recovery'].includes(link.type) && (link.token || (link.access && link.refresh));
+ const [stage,setStage]=useState(!link.error && valid?'verify':'error');
+ const [message,setMessage]=useState(link.error || '');
+ const [password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[busy,setBusy]=useState(false);
+ async function verify(){
+  setBusy(true);setMessage('');
+  try {
+   const {data,error}=link.token ? await supabase.auth.verifyOtp({token_hash:link.token,type:link.type}) : await supabase.auth.setSession({access_token:link.access,refresh_token:link.refresh});
+   if(error) throw error;
+   if(!data.session) throw Error('No authenticated session was returned.');
+   window.history.replaceState(null,'',window.location.pathname+'#/');
+   setStage('password');
+  } catch(e){setMessage(e.message);setStage('error')} finally{setBusy(false)}
+ }
+ async function save(e){
+  e.preventDefault();setMessage('');
+  if(password.length<12 || password!==confirm){setMessage('Use at least 12 characters and matching passwords.');return;}
+  setBusy(true);
+  try {const {error}=await supabase.auth.updateUser({password});if(error)throw error;setStage('done');}
+  catch(e){setMessage(e.message)}finally{setBusy(false)}
+ }
+ async function exit(){
+  setBusy(true);
+  try {if(stage==='password'||stage==='done') {const {error}=await supabase.auth.signOut({scope:'local'});if(error)throw error;} onDone();}
+  catch(e){setMessage(e.message);setBusy(false)}
+ }
+ return <main className="ssm-auth"><section className="ssm-auth-card"><div className="ssm-auth-brand">52 / STEEL SYNDICATE MOTORSPORTS</div><h1>{({verify:'CONFIRM ACCESS',password:'SET PASSWORD',done:'PASSWORD SAVED',error:'REQUEST A NEW LINK'})[stage]}</h1>
+ {stage==='verify'?<><p>Confirm your email to securely set your password.</p><button disabled={busy} onClick={verify}>{busy?'VERIFYING…':'CONTINUE'}</button></>:stage==='password'?<form onSubmit={save}><label htmlFor="new-password">New password (12 characters minimum)</label><input id="new-password" type="password" autoComplete="new-password" minLength={12} required value={password} onChange={e=>setPassword(e.target.value)}/><label htmlFor="confirm-password">Confirm password</label><input id="confirm-password" type="password" autoComplete="new-password" minLength={12} required value={confirm} onChange={e=>setConfirm(e.target.value)}/><button disabled={busy}>{busy?'SAVING…':'SET PASSWORD'}</button></form>:stage==='done'?<p>Your password has been saved. Return to login to sign in.</p>:<p>This link is invalid or expired. Return to login and request a fresh password recovery email, or contact your administrator.</p>}
+ {message&&<p role="alert" className="ssm-auth-error">{message}</p>}
+ <button className="ssm-auth-secondary" disabled={busy} onClick={exit}>RETURN TO LOGIN</button></section></main>;
 }
