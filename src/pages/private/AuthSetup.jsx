@@ -20,12 +20,16 @@ export default function AuthSetup({link,onDone}) {
   e.preventDefault();setMessage('');
   if(password.length<12 || password!==confirm){setMessage('Use at least 12 characters and matching passwords.');return;}
   setBusy(true);
-  try {const {error}=await supabase.auth.updateUser({password});if(error)throw error;setStage('done');}
+  try {const {error}=await supabase.auth.updateUser({password});if(error)throw error;setStage('done');
+   setPassword('');setConfirm('');
+   const {error:signOutError}=await supabase.auth.signOut({scope:'local'});
+   if(signOutError) throw Error('Password saved, but sign-out failed. Use Return to Login to retry.');
+   onDone(true);}
   catch(e){setMessage(e.message)}finally{setBusy(false)}
  }
  async function exit(){
   setBusy(true);
-  try {if(stage==='password'||stage==='done') {const {error}=await supabase.auth.signOut({scope:'local'});if(error)throw error;} onDone();}
+  try {if(stage==='password'||stage==='done') {const {error}=await supabase.auth.signOut({scope:'local'});if(error)throw error;} onDone(stage==='done');}
   catch(e){setMessage(e.message);setBusy(false)}
  }
  return <main className="ssm-auth"><section className="ssm-auth-card"><div className="ssm-auth-brand">52 / STEEL SYNDICATE MOTORSPORTS</div><h1>{({verify:'CONFIRM ACCESS',password:'SET PASSWORD',done:'PASSWORD SAVED',error:'REQUEST A NEW LINK'})[stage]}</h1>
