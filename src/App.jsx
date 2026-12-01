@@ -1,3 +1,4 @@
+import Paddock, { FeaturedQuotes } from './components/Paddock';
 import { Link, HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Menu, X, Wrench, Flag, Gauge, CalendarDays } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -25,7 +26,7 @@ const photos = {
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const links = [ ['/', 'HOME'], ['/build', 'THE BUILD'], ['/competition', 'GALLERY'], ['/about', 'ABOUT'], ['/hq', 'BUILD HQ'] ];
+  const links = [ ['/', 'HOME'], ['/build', 'THE BUILD'], ['/competition', 'GALLERY'], ['/paddock', 'THE PADDOCK'], ['/about', 'ABOUT'], ['/hq', 'BUILD HQ'] ];
   return <header className="site-header">
     <Link className="brand" to="/" onClick={() => setMenuOpen(false)} aria-label="Steel Syndicate Motorsports home">
       <span className="brand-mark">52</span>
@@ -71,6 +72,7 @@ function Home() {
       <div className="hero-bottom site-container"><span>STEEL SYNDICATE MOTORSPORTS</span><span>CAR #52 · BUILD IN PROGRESS</span></div>
     </section>
     <DynamicHome settings={settings}/>
+    <FeaturedQuotes/>
     <section className="intro-section site-container">
       <div className="intro-title"><span className="section-index">01 / THE PROJECT</span><h2>ONE CAR.<br/><span>ONE OBJECTIVE.</span></h2></div>
       <div className="intro-copy"><p>Steel Syndicate Motorsports is a small, hands-on effort to take a 2016 Ford Fiesta ST from local rallycross to American Rally Association stage rally competition.</p><p>Most of the work happens in the garage, with help from family and friends. This site tracks the build, the decisions, and what actually happens along the way.</p><Link className="text-link" to="/about">MORE ABOUT THE PROJECT <ArrowUpRight size={17}/></Link></div>
@@ -108,6 +110,6 @@ function App() {
    return link.token || link.error || link.access || ['invite','recovery'].includes(link.type) ? link : null;
  });
  if(authLink) return <AuthSetup link={authLink} onDone={(saved=false)=>{window.history.replaceState(null,'',window.location.pathname+'#/login');setAuthNotice(saved?'Password saved successfully. Sign in with your new password.':'');setAuthLink(null);}}/>;
- return <HashRouter><div className="public-site"><SiteHeader/><Routes><Route path="/" element={<Home/>}/><Route path="/build" element={<Build/>}/><Route path="/competition" element={<Competition/>}/><Route path="/about" element={<About/>}/><Route path="/login" element={<Login initialNotice={authNotice} onNoticeConsumed={()=>setAuthNotice('')}/> }/><Route path="/hq/*" element={<ProtectedRoute><BuildDashboard/></ProtectedRoute>}/></Routes><footer className="site-footer"><div className="site-container footer-inner"><span>© {new Date().getFullYear()} STEEL SYNDICATE MOTORSPORTS</span><span>2016 FIESTA ST / CAR #52 / ARA LIMITED 2WD PROJECT</span></div></footer></div></HashRouter>; }
+ return <HashRouter><div className="public-site"><SiteHeader/><Routes><Route path="/" element={<Home/>}/><Route path="/build" element={<Build/>}/><Route path="/competition" element={<Competition/>}/><Route path="/paddock" element={<Paddock/>}/><Route path="/about" element={<About/>}/><Route path="/login" element={<Login initialNotice={authNotice} onNoticeConsumed={()=>setAuthNotice('')}/> }/><Route path="/hq/*" element={<ProtectedRoute><BuildDashboard/></ProtectedRoute>}/></Routes><footer className="site-footer"><div className="site-container footer-inner"><span>© {new Date().getFullYear()} STEEL SYNDICATE MOTORSPORTS</span><span>2016 FIESTA ST / CAR #52 / ARA LIMITED 2WD PROJECT</span></div></footer></div></HashRouter>; }
 export default App;
 

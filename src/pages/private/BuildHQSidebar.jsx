@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { LayoutDashboard, ListChecks, CalendarDays, ShieldCheck, Wallet, Camera, ImagePlus, Users, LogOut, Settings, Menu, X } from 'lucide-react';
 
 const links = [
+  {to:'/hq/paddock',text:'Paddock Moderation',Icon:Users},
   {to:'/hq/logbook',text:'Vehicle Logbook',Icon:ListChecks},
   {to:'/hq/events',text:'Competition',Icon:CalendarDays},
   {to:'/hq/inventory',text:'Service Inventory',Icon:Wallet},
@@ -17,7 +18,7 @@ const links = [
   { to: '/hq/team', text: 'Team', Icon: Users },
 ];
 
-export default function BuildHQSidebar({ onSignOut }) {
+export default function BuildHQSidebar({ onSignOut, role }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -26,7 +27,7 @@ export default function BuildHQSidebar({ onSignOut }) {
       <div className="hq-sidebar-brand"><strong>SSM <span>#52</span></strong><small>BUILD HQ</small></div>
       <button type="button" className="hq-mobile-toggle" aria-expanded={open} aria-controls="hq-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={22}/> : <Menu size={22}/>} {open ? "Close menu" : "Build HQ menu"}</button>
       <nav id="hq-mobile-navigation" className="hq-sidebar-nav" aria-label="Build HQ navigation">
-        {links.map(({to,end,text,Icon}) => (
+        {links.filter(l => l.to !== '/hq/paddock' || role === 'admin').map(({to,end,text,Icon}) => (
           <NavLink key={to} to={to} end={end} onClick={() => setOpen(false)} className={({isActive}) => `hq-nav-link${isActive ? ' active' : ''}`}>
             <Icon size={18} aria-hidden="true" /><span>{text}</span>
           </NavLink>
