@@ -1,10 +1,11 @@
+import VideoGallery from './VideoGallery';
 import { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '../lib/supabase';
 import { photoUrl, PHOTO_CATEGORIES } from '../lib/gallery';
 import './PublicGallery.css';
 
-export default function PublicGallery() {
+function PhotoGallery() {
   const [photos, setPhotos] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -58,4 +59,14 @@ export default function PublicGallery() {
       </div>}
     </dialog>, document.body)}
   </>;
+}
+
+export default function PublicGallery() {
+    const [tab,setTab] = useState('photos');
+    return <>
+        <div className="site-container ssm-gallery-filters" aria-label="Media type">
+            {['photos','videos'].map(t => <button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t==='photos'?'Photos':'Videos'}</button>)}
+        </div>
+        {tab==='photos'?<PhotoGallery/>:<VideoGallery/>}
+    </>;
 }
