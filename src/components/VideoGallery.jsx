@@ -1,3 +1,4 @@
+import { trackAnalytics } from '../lib/analytics';
 import {useEffect,useState} from 'react';
 import {supabase} from '../lib/supabase';
 import {VIDEO_CATEGORIES,thumbnail} from '../lib/videos';
@@ -52,7 +53,7 @@ export default function VideoGallery() {
                             referrerPolicy="strict-origin-when-cross-origin"
                             allowFullScreen/>:
                         <button className="ssm-video-preview"
-                            onClick={()=>setActive(v.id)}
+                            onClick={()=>{setActive(v.id);void trackAnalytics('video_open');}}
                             aria-label={`Load video: ${v.title}`}>
                             <img src={thumbnail(v.youtube_id)} alt="" loading="lazy"/>
                             <span>&#9654;</span>

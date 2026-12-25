@@ -12,6 +12,7 @@ const links = [
   { to: '/hq/timeline', text: 'Timeline', Icon: CalendarDays },
   { to: '/hq/compliance', text: 'Compliance', Icon: ShieldCheck },
   { to: '/hq/parts', text: 'Parts & Budget', Icon: Wallet },
+  { to: '/hq/analytics', text: 'Visitor Analytics', Icon: LayoutDashboard },
   { to: '/hq/videos', text: 'Video Manager', Icon: Camera },
   { to: '/hq/photos', text: 'Photo Manager', Icon: ImagePlus },
   { to: '/hq/journal', text: 'Build Journal', Icon: Camera },
@@ -28,7 +29,7 @@ export default function BuildHQSidebar({ onSignOut, role }) {
       <div className="hq-sidebar-brand"><strong>SSM <span>#52</span></strong><small>BUILD HQ</small></div>
       <button type="button" className="hq-mobile-toggle" aria-expanded={open} aria-controls="hq-mobile-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={22}/> : <Menu size={22}/>} {open ? "Close menu" : "Build HQ menu"}</button>
       <nav id="hq-mobile-navigation" className="hq-sidebar-nav" aria-label="Build HQ navigation">
-        {links.filter(l => !['/hq/paddock','/hq/videos'].includes(l.to) || role === 'admin').map(({to,end,text,Icon}) => (
+        {links.filter(l => !['/hq/paddock','/hq/videos','/hq/analytics'].includes(l.to) || role === 'admin').map(({to,end,text,Icon}) => (
           <NavLink key={to} to={to} end={end} onClick={() => setOpen(false)} className={({isActive}) => `hq-nav-link${isActive ? ' active' : ''}`}>
             <Icon size={18} aria-hidden="true" /><span>{text}</span>
           </NavLink>

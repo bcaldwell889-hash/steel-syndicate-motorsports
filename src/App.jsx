@@ -1,3 +1,4 @@
+import AnalyticsTracker, { AnalyticsPreference } from './components/AnalyticsTracker';
 import Paddock, { FeaturedQuotes } from './components/Paddock';
 import { Link, HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Menu, X, Wrench, Flag, Gauge, CalendarDays } from 'lucide-react';
@@ -110,6 +111,6 @@ function App() {
    return link.token || link.error || link.access || ['invite','recovery'].includes(link.type) ? link : null;
  });
  if(authLink) return <AuthSetup link={authLink} onDone={(saved=false)=>{window.history.replaceState(null,'',window.location.pathname+'#/login');setAuthNotice(saved?'Password saved successfully. Sign in with your new password.':'');setAuthLink(null);}}/>;
- return <HashRouter><div className="public-site"><SiteHeader/><Routes><Route path="/" element={<Home/>}/><Route path="/build" element={<Build/>}/><Route path="/competition" element={<Competition/>}/><Route path="/paddock" element={<Paddock/>}/><Route path="/about" element={<About/>}/><Route path="/login" element={<Login initialNotice={authNotice} onNoticeConsumed={()=>setAuthNotice('')}/> }/><Route path="/hq/*" element={<ProtectedRoute><BuildDashboard/></ProtectedRoute>}/></Routes><footer className="site-footer"><div className="site-container footer-inner"><span>© {new Date().getFullYear()} STEEL SYNDICATE MOTORSPORTS</span><span>2016 FIESTA ST / CAR #52 / ARA LIMITED 2WD PROJECT</span></div></footer></div></HashRouter>; }
+ return <HashRouter><div className="public-site"><AnalyticsTracker/><SiteHeader/><Routes><Route path="/" element={<Home/>}/><Route path="/build" element={<Build/>}/><Route path="/competition" element={<Competition/>}/><Route path="/paddock" element={<Paddock/>}/><Route path="/about" element={<About/>}/><Route path="/login" element={<Login initialNotice={authNotice} onNoticeConsumed={()=>setAuthNotice('')}/> }/><Route path="/hq/*" element={<ProtectedRoute><BuildDashboard/></ProtectedRoute>}/></Routes><footer className="site-footer"><div className="site-container footer-inner"><span>© {new Date().getFullYear()} STEEL SYNDICATE MOTORSPORTS</span><span>2016 FIESTA ST / CAR #52 / ARA LIMITED 2WD PROJECT</span><AnalyticsPreference/></div></footer></div></HashRouter>; }
 export default App;
 

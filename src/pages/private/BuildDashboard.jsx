@@ -1,3 +1,4 @@
+import AnalyticsDashboard from './AnalyticsDashboard';
 import VideoManager from './VideoManager';
 import PaddockModeration from './PaddockModeration';
 import RallyOperations from './RallyOperations';
@@ -276,7 +277,7 @@ const payload = {
         <div className="hq-heading">
           <div>
             <div className="eyebrow">STEEL SYNDICATE MOTORSPORTS</div>
-            <h1>{({overview:'BUILD OVERVIEW',tasks:'BUILD TASKS',timeline:'BUILD TIMELINE',compliance:'ARA COMPLIANCE',parts:'PARTS & BUDGET',photos:'PHOTO MANAGER',videos:'VIDEO MANAGER',journal:'BUILD JOURNAL',homepage:'HOMEPAGE SETTINGS',team:'TEAM',logbook:'VEHICLE LOGBOOK',events:'COMPETITION',inventory:'SERVICE INVENTORY',paddock:'PADDOCK MODERATION'})[section] || 'BUILD HQ'}</h1>
+            <h1>{({overview:'BUILD OVERVIEW',tasks:'BUILD TASKS',timeline:'BUILD TIMELINE',compliance:'ARA COMPLIANCE',parts:'PARTS & BUDGET',photos:'PHOTO MANAGER',videos:'VIDEO MANAGER',analytics:'VISITOR ANALYTICS',journal:'BUILD JOURNAL',homepage:'HOMEPAGE SETTINGS',team:'TEAM',logbook:'VEHICLE LOGBOOK',events:'COMPETITION',inventory:'SERVICE INVENTORY',paddock:'PADDOCK MODERATION'})[section] || 'BUILD HQ'}</h1>
             <p>2016 Ford Fiesta ST · Car #52 · ARA Limited 2WD</p>
           </div>
         </div>
@@ -503,13 +504,14 @@ const payload = {
         {section === 'parts' && <PartsBudget />}
         {section === 'photos' && <PhotoManager />}
         {section === 'videos' && (role === 'admin' ? <VideoManager/> : <p>Administrator access required.</p>)}
+        {section === 'analytics' && (role === 'admin' ? <AnalyticsDashboard/> : <p>Administrator access required.</p>)}
         {section === 'compliance' && <ComplianceDashboard />}
         {section === 'journal' && <BuildJournal />}
         {section === 'homepage' && <HomepageSettings />}
         {section === 'paddock' && (role === 'admin' ? <PaddockModeration/> : <p>Administrator access required.</p>)}
         {section === 'team' && <CrewManager tasks={tasks} user={user} />}
         {['logbook','events','inventory'].includes(section) && <RallyOperations key={section} section={section} role={role}/>}
-        {!['overview','tasks','timeline','parts','photos','compliance','journal','homepage','team','logbook','events','inventory','paddock','videos'].includes(section) && <section className="hq-panel"><h2>Page not found</h2><button onClick={() => navigate('/hq')}>Return to Overview</button></section>}
+        {!['overview','tasks','timeline','parts','photos','compliance','journal','homepage','team','logbook','events','inventory','paddock','videos','analytics'].includes(section) && <section className="hq-panel"><h2>Page not found</h2><button onClick={() => navigate('/hq')}>Return to Overview</button></section>}
       </main>
     </div>
   );
